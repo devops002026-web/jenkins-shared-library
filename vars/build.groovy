@@ -1,8 +1,8 @@
 def call() {
 
-    stage('Build') {
-        echo 'Building Java application...'
-
-        sh 'mvn clean package -DskipTests'
-    }
+    stage("Build and Test") {
+            steps {
+                sh "mvn clean install"
+            }
+        }
 }
