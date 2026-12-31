@@ -1,15 +1,15 @@
 def call() {
 
-    stage('Deploy') {
-        echo 'Deploying application...'
-
-        configFileProvider([
-            configFile(
-                fileId: 'ba1cfde0-e4e7-4537-8b4a-e05c48350215',
-                variable: 'MAVEN_SETTINGS'
-            )
-        ]) {
-            sh 'mvn deploy -s "$MAVEN_SETTINGS"'
+  stage("Deploy to JFrog") {
+            steps {
+                configFileProvider([
+                    configFile(
+                        fileId: '72e86e8a-151b-49eb-8438-cd41a1e4d646',
+                        variable: "MYSETTINGS"
+                    )
+                ]) {
+                    sh 'mvn deploy -s "$MYSETTINGS"'
+                }
+            }
         }
-    }
 }
